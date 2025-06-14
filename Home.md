@@ -16,7 +16,7 @@ LunarDX12는 DirectX 12를 기반으로 한 3D 렌더링 엔진입니다. 현대
 |------|------|--------|----------|
 | 기본 프레임워크 | ✅ 완료 | 2025-06-08 | [DirectX 12 기본 렌더링 시스템 구현](2025-06-08-Core-System-Implementation) |
 | Constant Buffer 시스템 | ✅ 완료 | 2025-06-10 | [Constant Buffer와 애니메이션 시스템 추가](2025-06-10-Constant-Buffer-Animation) |
-| 3D 큐브 렌더링 | ✅ 완료 | 2025-06-11 | [3D 큐브 렌더링 및 ImGui 디버깅 시스템 추가](2025-06-11-3D-Cube-Rendering) |
+| 3D 큐브 렌더링 | ✅ 완료 | 2025-06-12 | [3D 큐브 렌더링 및 ImGui 디버깅 시스템 추가](2025-06-12-3D-Cube-Rendering) |
 
 ### 🔄 진행 예정 기능들
 
@@ -63,7 +63,7 @@ start LunarDX12.sln
 ## 🎬 현재 결과물
 
 ### 프로젝트 요약 영상
-![TODO 요약]()
+![TODO 요약](GIFs/Lunar-2025-06-14-cube.gif)
 
 *LunarDX12 프로젝트 전체 개요 및 주요 기능 소개*
 
