@@ -45,6 +45,9 @@ ImGui 를 렌더링 되도록 기능을 구현했습니다.
 
 ## 🔗 관련 링크
 
+### 관련 PR
+- [PR #2](https://github.com/chocobubble/LunarDX12/pull/2) 
+
 ### 관련 커밋
 - [cde059d](https://github.com/chocobubble/LunarDX12/commit/cde059d) - PR #2 
 - [66ab271](https://github.com/chocobubble/LunarDX12/commit/66ab271) - Add ImGui

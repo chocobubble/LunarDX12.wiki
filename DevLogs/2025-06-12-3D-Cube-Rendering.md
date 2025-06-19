@@ -60,5 +60,8 @@
 
 ## 🔗 관련 링크
 
+### 관련 PR
+- [PR #3](https://github.com/chocobubble/LunarDX12/pull/3) 
+
 ### 관련 커밋
 - [d798276](https://github.com/chocobubble/LunarDX12/commit/d798276) - pr #3
