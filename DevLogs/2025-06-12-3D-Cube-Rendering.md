@@ -3,7 +3,7 @@
 ## 📈결과
 
 ### 3D 큐브 렌더링 결과
-![Cube](../GIFs/Lunar-2025-06-14-cube.gif)
+![Cube](../images/Lunar-2025-06-14-cube.gif)
 
 ## 🎯 목표
 삼각형에서 더 나아가 3D 큐브를 렌더링

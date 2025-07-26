@@ -66,7 +66,7 @@ start LunarDX12.sln
 ## 🎬 현재 결과물
 
 ### 프로젝트 요약 영상
-![TODO 요약](GIFs/Lunar-2025-06-14-cube.gif)
+![TODO 요약](images/Lunar-2025-06-14-cube.gif)
 
 *LunarDX12 프로젝트 전체 개요 및 주요 기능 소개*
 
