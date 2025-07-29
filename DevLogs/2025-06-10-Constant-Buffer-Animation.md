@@ -3,7 +3,7 @@
 ## 📈 결과
 
 ### 삼각형 회전 렌더링 결과
-![TODO:img]()
+![triangle](../images/triangle.gif)
 
 ## 🎯 목표
 기본 렌더링 시스템에 Constant Buffer를 추가해서 GPU로 데이터를 전달할 수 있게 하고, 타이머를 만들어서 삼각형의 회전을 구현하는 것이 목표였습니다. 
