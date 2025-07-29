@@ -1,27 +1,7 @@
 # [2025-06-08] DirectX 12 기본 렌더링 시스템 구현
 
-## 🎯 목표
+## 목표
 LunarDX12 프로젝트의 기본 구조를 잡고 DirectX 12로 간단한 삼각형을 렌더링할 수 있는 시스템 구축 
-
-## ⚡ 주요 변경사항
-
-### 새로 추가된 파일들
-- `MainApp.cpp/h` - 메인 애플리케이션 클래스 
-- `main.cpp` - 애플리케이션 진입점 
-- `Logger.cpp/h` - 로깅 시스템 
-- `Utils.cpp/h` - 유틸리티 함수들 
-- `Constants.cpp/h` - 상수 정의 
-- `VertexShader.hlsl` - 버텍스 셰이더 
-- `PixelShader.hlsl` - 픽셀 셰이더 
-
-## 🔧 구현 내용
-- DirectX12 초기화
-- 기본적인 삼각형 렌더링 
-- 윈도우 생성 및 메시지 처리
-
-### 관련 PR 
-[링크](https://github.com/chocobubble/LunarDX12/pull/1)
-
 
 ## 🐛 해결한 문제들
 
@@ -89,5 +69,21 @@ index 81f699f..ee49192 100644
 ```
 **관련 커밋**: fb1c620
 
-### 관련 PR
-- [PR #1](https://github.com/chocobubble/LunarDX12/pull/1) 
+## 주요 변경사항
+
+### 새로 추가된 파일들
+- `MainApp.cpp/h` - 메인 애플리케이션 클래스 
+- `main.cpp` - 애플리케이션 진입점 
+- `Logger.cpp/h` - 로깅 시스템 
+- `Utils.cpp/h` - 유틸리티 함수들 
+- `Constants.cpp/h` - 상수 정의 
+- `VertexShader.hlsl` - 버텍스 셰이더 
+- `PixelShader.hlsl` - 픽셀 셰이더 
+
+## 🔧 구현 내용
+- DirectX12 초기화
+- 기본적인 삼각형 렌더링 
+- 윈도우 생성 및 메시지 처리
+
+### 관련 PR 
+[링크](https://github.com/chocobubble/LunarDX12/pull/1)

@@ -7,86 +7,6 @@ Geometry Shader를 활용한 빌보드(Billboard) 렌더링 시스템을 구현�
 
 ![billboard](../images/billboard.png)
 
-## 주요 변경사항
-
-### 새로 추가된 파일들
-- `BillboardVertexShader.hlsl` - 빌보드 정점 셰이더
-- `BillboardGeometryShader.hlsl` - 점을 사각형으로 확장하는 지오메트리 셰이더
-- `BillboardPixelShader.hlsl` - 다중 텍스처 지원 픽셀 셰이더
-- `TextureManager.cpp/h` - 텍스처 리소스 중앙 관리 시스템
-- `Geometry/Tree.cpp/h` - 빌보드 기반 나무 객체 클래스
-
-### 수정된 파일들
-- `PipelineStateManager.cpp/h` - 빌보드 전용 PSO 및 입력 레이아웃 추가
-- `SceneRenderer.cpp/h` - 빌보드 렌더링 파이프라인 통합
-- `MainApp.cpp/h` - TextureManager 통합 및 텍스처 바인딩 로직 분리
-- `Utils.cpp/h` - DDS 텍스처 로딩 기능 추가
-
-## 구현 내용
-
-### 1. Geometry Shader 기반 빌보드 시스템
-- **Point Primitive 확장**: 단일 점을 4개 정점의 사각형으로 확장
-- **뷰 공간 빌보드**: 카메라 방향을 항상 향하는 2D 스프라이트
-- **동적 크기 조절**: 정점 데이터에 포함된 크기 정보로 빌보드 스케일링
-
-```cpp
-// BillboardGeometryShader.hlsl - 점을 사각형으로 확장
-[maxvertexcount(4)]
-void main(point GeometryInput gIn[1], inout TriangleStream<PixelInput> stream, uint primID : SV_PrimitiveID)
-{
-    float width = gIn[0].size.x * 0.5;
-    float height = gIn[0].size.y * 0.5;
-    
-    // 4개 정점으로 사각형 생성 (top-left, top-right, bottom-left, bottom-right)
-    PixelInput pIn;
-    pIn.primID = primID;
-    
-    // UV 좌표와 함께 정점 생성
-    pIn.posH = gIn[0].posH + float4(-width, height, 0.0, 0.0);
-    pIn.uv = float2(0.0, 0.0);
-    stream.Append(pIn);
-    // ... 나머지 정점들
-}
-```
-
-### 2. TextureManager 아키텍처
-- **중앙집중식 텍스처 관리**: 모든 텍스처 리소스의 생명주기 관리
-- **다중 포맷 지원**: JPG, DDS 등 다양한 텍스처 포맷 로딩
-
-```cpp
-// TextureManager.cpp - 텍스처 초기화
-void TextureManager::Initialize(ID3D12Device* device, ID3D12GraphicsCommandList* commandList)
-{
-    // 다양한 포맷의 텍스처 로딩
-    Texture wall = {};
-    wall.Resource = Utils::LoadSimpleTexture(device, commandList, wallTexturePath, wall.UploadBuffer);
-    m_textureMap["wall"] = make_unique<Texture>(wall);
-    
-    Texture tree1 = {};
-    tree1.Resource = Utils::LoadDDSTexture(device, commandList, tree1TexturePath, tree1.UploadBuffer);
-    m_textureMap["tree1"] = make_unique<Texture>(tree1);
-}
-```
-
-### 3. 다중 텍스처 바인딩 시스템
-- **Primitive ID 기반 선택**: 지오메트리 셰이더에서 생성된 ID로 텍스처 선택
-- **알파 테스팅**: 투명 영역 클리핑을 통한 정확한 빌보드 렌더링
-
-```cpp
-// BillboardPixelShader.hlsl - 다중 텍스처 처리
-float4 main(PixelInput pIn) : SV_TARGET
-{
-    // Primitive ID를 기반으로 텍스처 선택
-    float4 texColor = pIn.primID % 2 == 0 ?
-        g_textureTree2.Sample(g_sampler, pIn.uv) :
-        g_textureTree1.Sample(g_sampler, pIn.uv);
-    
-    // 알파 값이 낮은 픽셀 제거 (투명 영역 처리)
-    clip(texColor.w - 0.1);
-    return texColor;
-}
-```
-
 ## 🐛 해결한 문제들
 
 ### 1. 빌보드가 그려지지 않는 문제
@@ -189,6 +109,86 @@ float4 main(PixelInput pIn) : SV_TARGET
 }
 ```
 **관련 커밋**: a4708ab
+
+## 주요 변경사항
+
+### 새로 추가된 파일들
+- `BillboardVertexShader.hlsl` - 빌보드 정점 셰이더
+- `BillboardGeometryShader.hlsl` - 점을 사각형으로 확장하는 지오메트리 셰이더
+- `BillboardPixelShader.hlsl` - 다중 텍스처 지원 픽셀 셰이더
+- `TextureManager.cpp/h` - 텍스처 리소스 중앙 관리 시스템
+- `Geometry/Tree.cpp/h` - 빌보드 기반 나무 객체 클래스
+
+### 수정된 파일들
+- `PipelineStateManager.cpp/h` - 빌보드 전용 PSO 및 입력 레이아웃 추가
+- `SceneRenderer.cpp/h` - 빌보드 렌더링 파이프라인 통합
+- `MainApp.cpp/h` - TextureManager 통합 및 텍스처 바인딩 로직 분리
+- `Utils.cpp/h` - DDS 텍스처 로딩 기능 추가
+
+## 구현 내용
+
+### 1. Geometry Shader 기반 빌보드 시스템
+- **Point Primitive 확장**: 단일 점을 4개 정점의 사각형으로 확장
+- **뷰 공간 빌보드**: 카메라 방향을 항상 향하는 2D 스프라이트
+- **동적 크기 조절**: 정점 데이터에 포함된 크기 정보로 빌보드 스케일링
+
+```cpp
+// BillboardGeometryShader.hlsl - 점을 사각형으로 확장
+[maxvertexcount(4)]
+void main(point GeometryInput gIn[1], inout TriangleStream<PixelInput> stream, uint primID : SV_PrimitiveID)
+{
+    float width = gIn[0].size.x * 0.5;
+    float height = gIn[0].size.y * 0.5;
+    
+    // 4개 정점으로 사각형 생성 (top-left, top-right, bottom-left, bottom-right)
+    PixelInput pIn;
+    pIn.primID = primID;
+    
+    // UV 좌표와 함께 정점 생성
+    pIn.posH = gIn[0].posH + float4(-width, height, 0.0, 0.0);
+    pIn.uv = float2(0.0, 0.0);
+    stream.Append(pIn);
+    // ... 나머지 정점들
+}
+```
+
+### 2. TextureManager 아키텍처
+- **중앙집중식 텍스처 관리**: 모든 텍스처 리소스의 생명주기 관리
+- **다중 포맷 지원**: JPG, DDS 등 다양한 텍스처 포맷 로딩
+
+```cpp
+// TextureManager.cpp - 텍스처 초기화
+void TextureManager::Initialize(ID3D12Device* device, ID3D12GraphicsCommandList* commandList)
+{
+    // 다양한 포맷의 텍스처 로딩
+    Texture wall = {};
+    wall.Resource = Utils::LoadSimpleTexture(device, commandList, wallTexturePath, wall.UploadBuffer);
+    m_textureMap["wall"] = make_unique<Texture>(wall);
+    
+    Texture tree1 = {};
+    tree1.Resource = Utils::LoadDDSTexture(device, commandList, tree1TexturePath, tree1.UploadBuffer);
+    m_textureMap["tree1"] = make_unique<Texture>(tree1);
+}
+```
+
+### 3. 다중 텍스처 바인딩 시스템
+- **Primitive ID 기반 선택**: 지오메트리 셰이더에서 생성된 ID로 텍스처 선택
+- **알파 테스팅**: 투명 영역 클리핑을 통한 정확한 빌보드 렌더링
+
+```cpp
+// BillboardPixelShader.hlsl - 다중 텍스처 처리
+float4 main(PixelInput pIn) : SV_TARGET
+{
+    // Primitive ID를 기반으로 텍스처 선택
+    float4 texColor = pIn.primID % 2 == 0 ?
+        g_textureTree2.Sample(g_sampler, pIn.uv) :
+        g_textureTree1.Sample(g_sampler, pIn.uv);
+    
+    // 알파 값이 낮은 픽셀 제거 (투명 영역 처리)
+    clip(texColor.w - 0.1);
+    return texColor;
+}
+```
 
 ## 🔗 관련 링크
 
