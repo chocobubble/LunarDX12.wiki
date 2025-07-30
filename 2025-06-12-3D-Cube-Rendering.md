@@ -6,7 +6,7 @@
 ## 결과
 
 ### 3D 큐브 렌더링 결과
-![Cube](../images/Lunar-2025-06-14-cube.gif)
+![Cube](images/Lunar-2025-06-14-cube.gif)
 
 ## 🐛 해결한 문제들
 
@@ -15,7 +15,7 @@
 
 | 문제 상황 | 
 |-----------|
-| ![큐브 문제](../images/cube_not_rendering.gif) |
+| ![큐브 문제](images/cube_not_rendering.gif) |
 | 큐브 일부 면이 렌더링 되지 않음 | 
 
 

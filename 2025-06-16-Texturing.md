@@ -5,7 +5,7 @@
 
 ## 결과
 
-![texture](../images/texture.png)
+![texture](images/texture.png)
 
 ## 🐛 해결한 문제들
 

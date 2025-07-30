@@ -20,7 +20,7 @@ Shadow Mapping 기법을 구현하여 실시간 그림자 렌더링 시스템을
 
 | 문제 상황 |
 |-----------|
-| ![깊이 값 빨간색](../images/depth_red_problem.jpg) |
+| ![깊이 값 빨간색](images/depth_red_problem.jpg) |
 | 모든 깊이 값이 1.0 (빨간색)으로 표시 |
 
 **원인 분석**: Orthographic 투영 행렬의 수식이 잘못되었음
@@ -51,7 +51,7 @@ XMMATRIX MathUtils::CreateOrthographicOffCenterLH(float left, float right, float
 
 | 문제 상황 | 해결 후 |
 |-----------|---------|
-| ![그림자 경쟁 현상](../images/shadow_acne.png) | ![깔끔한 그림자](../images/shadow_acne_fixed.png) |
+| ![그림자 경쟁 현상](images/shadow_acne.png) | ![깔끔한 그림자](images/shadow_acne_fixed.png) |
 | 그림자 영역에서 흰검 패턴 반복 | 부드럽고 일관된 그림자 |
 
 **원인 분석**: Shadow Map의 해상도 한계로 인한 정밀도 부족

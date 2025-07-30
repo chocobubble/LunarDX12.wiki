@@ -5,7 +5,7 @@ DirectX12의 Hull Shader와 Domain Shader를 활용한 하드웨어 테셀레이
 
 ## 결과
 
-![Tessellation](../images/tessellation.gif)
+![Tessellation](images/tessellation.gif)
 
 ## 🐛 해결한 문제들
 

@@ -6,7 +6,7 @@
 ## 결과
 
 ### 삼각형 회전 렌더링 결과
-![triangle](../images/triangle.gif)
+![triangle](images/triangle.gif)
 
 ## 🐛 해결한 문제들
 

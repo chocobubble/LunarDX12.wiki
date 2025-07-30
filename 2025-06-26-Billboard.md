@@ -5,7 +5,7 @@ Geometry Shader를 활용한 빌보드(Billboard) 렌더링 시스템을 구현�
 
 ## 결과 
 
-![billboard](../images/billboard.png)
+![billboard](images/billboard.png)
 
 ## 🐛 해결한 문제들
 
@@ -57,7 +57,7 @@ void Tree::Draw(ID3D12GraphicsCommandList* commandList)
 ### 3. 원하지 않는 텍스처가 그려지는 문제
 **문제 상황**: 나무 텍스처 대신 벽 텍스처가 렌더링되는 문제
 
-![not_tree](../images/not_tree.png)
+![not_tree](images/not_tree.png)
 
 **원인 분석**: `std::unordered_map`을 순회하면서 텍스처를 바인딩 함
 - `unordered_map`은 삽입 순서를 보장하지 않음
@@ -87,7 +87,7 @@ void TextureManager::CreateShaderResourceView(ID3D12Device* device)
 ### 4. 빌보드 배경이 검게 그려지는 문제
 **문제 상황**: 나무 텍스처의 투명 영역이 검은색으로 렌더링되는 문제
 
-![black_tree](../images/black_tree.png)
+![black_tree](images/black_tree.png)
 
 **원인 분석**: 알파 채널이 있는 텍스처에서 투명 영역 처리가 되지 않음
 - 나무 텍스처는 사각형이지만 실제 나무 부분만 불투명
